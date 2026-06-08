@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pinboard — Mood Board Generator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700&family=Cormorant:ital,wght@0,400;0,600;1,400&family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">pin<span>board</span></div>
+      <nav class="tab-bar" role="tablist">
+        <button class="tab active" role="tab" data-tab="images" onclick="switchTab('images', this)">Images</button>
+        <button class="tab" role="tab" data-tab="colors" onclick="switchTab('colors', this)">Colors</button>
+        <button class="tab" role="tab" data-tab="fonts" onclick="switchTab('fonts', this)">Fonts</button>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <button class="btn-ghost" onclick="clearBoard()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+        Clear
+      </button>
+      <button class="btn-ghost" onclick="exportBoard()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="main">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <!-- Images Panel -->
+      <div id="panel-images" class="sidebar-panel active">
+        <div class="sidebar-label">Add Images</div>
+        <div class="search-wrap">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchInput" placeholder="Try: minimal, fashion, nature..." onkeydown="if(event.key==='Enter') fetchImages()" />
+        </div>
+        <button class="btn-search" onclick="fetchImages()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Browse Photos
+        </button>
+        <div class="image-grid" id="imageGrid"></div>
+        <p class="source-note">Photos via Unsplash</p>
+      </div>
+
+      <!-- Colors Panel -->
+      <div id="panel-colors" class="sidebar-panel">
+        <div class="sidebar-label">Color Palettes</div>
+
+        <div class="palette-group">
+          <div class="palette-name">Editorial</div>
+          <div class="color-palette" id="palette1"></div>
+        </div>
+        <div class="palette-group">
+          <div class="palette-name">Nature</div>
+          <div class="color-palette" id="palette2"></div>
+        </div>
+        <div class="palette-group">
+          <div class="palette-name">Retro</div>
+          <div class="color-palette" id="palette3"></div>
+        </div>
+        <div class="palette-group">
+          <div class="palette-name">Moody</div>
+          <div class="color-palette" id="palette4"></div>
+        </div>
+
+        <div class="sidebar-label" style="margin-top:16px;">Custom Color</div>
+        <div class="custom-color-row">
+          <input type="color" id="customColor" value="#B4519A" title="Pick a color" />
+          <button class="btn-ghost" onclick="addCustomColor()">+ Add to board</button>
+        </div>
+      </div>
+
+      <!-- Fonts Panel -->
+      <div id="panel-fonts" class="sidebar-panel">
+        <div class="sidebar-label">Typography</div>
+        <div class="font-list" id="fontList"></div>
+      </div>
+
+    </aside>
+
+    <!-- Board Area -->
+    <main class="board-wrap">
+      <div class="board-name-row">
+        <input class="board-name-input" id="boardName" type="text" value="Untitled Mood Board" maxlength="40" aria-label="Board name" />
+        <span class="item-count" id="itemCount">0 items</span>
+      </div>
+
+      <div class="board" id="board">
+        <div class="board-empty" id="boardEmpty">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.3"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <p>Pin images, colors &amp; fonts<br>from the sidebar to begin</p>
+        </div>
+        <div class="board-items" id="boardItems"></div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
